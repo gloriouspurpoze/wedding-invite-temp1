@@ -18,6 +18,18 @@
 </head>
 
 <body>
+    <audio id="bg-music" src="media/bg-music.mp3" loop preload="auto" playsinline></audio>
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Play music" aria-pressed="false">
+        <svg class="music-toggle__icon music-toggle__icon--on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6.5 9H3v6h3.5L11 19V5z" fill="currentColor"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="music-toggle__icon music-toggle__icon--off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6.5 9H3v6h3.5L11 19V5z" fill="currentColor"/>
+            <path d="M16 9.5 20.5 14.5M20.5 9.5 16 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+    </button>
     <div class="opening" id="opening">
         <button class="envelope" type="button" aria-label="Open invitation">
             <span class="envelope__back" aria-hidden="true"></span>

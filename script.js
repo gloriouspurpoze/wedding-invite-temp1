@@ -411,3 +411,101 @@ if (dateLeaves) {
         });
     });
 }
+
+if (!reduceMotion) {
+    const sparkleLayer = document.createElement("div");
+    sparkleLayer.className = "sparkle-layer";
+    sparkleLayer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(sparkleLayer);
+
+    const sparkleColors = ["sparkle--bright", "sparkle--ivory", "sparkle--rose", "sparkle--bright"];
+
+    function spawnSparkle(x, y) {
+        const count = 7;
+
+        for (let i = 0; i < count; i += 1) {
+            const spark = document.createElement("span");
+            const angle = (Math.PI * 2 * (i - 1)) / (count - 1) + (Math.random() - 0.5) * 0.55;
+            const dist = i === 0 ? 0 : 18 + Math.random() * 16;
+            spark.className = i === 0
+                ? "sparkle sparkle--core"
+                : `sparkle ${sparkleColors[i % sparkleColors.length]}`;
+            spark.style.left = `${x}px`;
+            spark.style.top = `${y}px`;
+            spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+            spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+            spark.style.setProperty("--rot", `${Math.random() * 70 - 35}deg`);
+            spark.addEventListener("animationend", () => spark.remove(), { once: true });
+            sparkleLayer.appendChild(spark);
+        }
+    }
+
+    document.addEventListener("pointerdown", (event) => {
+        if (event.button > 0) return;
+        spawnSparkle(event.clientX, event.clientY);
+    }, true);
+}
+
+const bgMusic = document.querySelector("#bg-music");
+const musicToggle = document.querySelector("#music-toggle");
+const MUSIC_KEY = "rr-music-on";
+
+function setMusicUi(playing) {
+    if (!musicToggle) return;
+    musicToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+    musicToggle.setAttribute("aria-label", playing ? "Mute music" : "Play music");
+}
+
+async function playMusic() {
+    if (!bgMusic) return false;
+    try {
+        bgMusic.volume = 0.45;
+        await bgMusic.play();
+        setMusicUi(true);
+        localStorage.setItem(MUSIC_KEY, "1");
+        return true;
+    } catch {
+        setMusicUi(false);
+        return false;
+    }
+}
+
+function pauseMusic() {
+    if (!bgMusic) return;
+    bgMusic.pause();
+    setMusicUi(false);
+    localStorage.setItem(MUSIC_KEY, "0");
+}
+
+function musicPrefersOn() {
+    return localStorage.getItem(MUSIC_KEY) !== "0";
+}
+
+if (bgMusic && musicToggle) {
+    bgMusic.volume = 0.45;
+    setMusicUi(false);
+
+    musicToggle.addEventListener("click", () => {
+        if (bgMusic.paused) {
+            playMusic();
+        } else {
+            pauseMusic();
+        }
+    });
+
+    const tryStartMusic = () => {
+        if (musicPrefersOn()) playMusic();
+    };
+
+    if (reduceMotion) {
+        /* No envelope gesture — start after the first tap, but let the toggle own its clicks. */
+        const kickoff = (event) => {
+            if (event.target.closest("#music-toggle")) return;
+            tryStartMusic();
+            document.removeEventListener("pointerdown", kickoff, true);
+        };
+        document.addEventListener("pointerdown", kickoff, true);
+    } else if (envelope) {
+        envelope.addEventListener("click", tryStartMusic, { once: true });
+    }
+}
