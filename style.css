@@ -154,7 +154,7 @@ html.is-revealing #hero {
 
 .envelope__seal {
     left: 50%;
-    top: 118px;
+    top: 98px;
     z-index: 1;
     display: grid;
     place-items: center;
@@ -182,20 +182,35 @@ html.is-revealing #hero {
 
 .opening__hint {
     position: absolute;
-    bottom: 16%;
+    bottom: 38%;
     left: 50%;
-    color: var(--burgundy);
-    font-family: var(--caps);
-    font-size: 0.62rem;
-    letter-spacing: 0.42em;
-    text-transform: uppercase;
+    color: var(--gold);
+    font-family: var(--script);
+    font-size: 1.25rem;
+    font-weight: 600;
+    /* letter-spacing: 0.42em; */
+    /* text-transform: uppercase; */
+    z-index: 65;
     transform: translateX(-50%);
+    transform-origin: center;
     transition: opacity var(--t-hint) ease;
+    animation: pulsate 2s ease-in infinite;
 }
 
 .opening.is-open .opening__hint {
     opacity: 0;
 }
+
+@keyframes pulsate {
+    0%,
+    100% {
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) scale(1.1);
+    }
+}   
 
 /* Phase is-settled — envelope fades and drifts down while the arch grows. Duration: --t-env-fade. */
 .opening.is-settled .envelope,
@@ -342,7 +357,7 @@ html.is-revealing #coupleRedImg {
 
 html.is-revealing .scroll-cue {
     transition-delay: calc(var(--t-content-stagger) * 5);
-    z-index: 34;
+    z-index: 40;
 }
 
 html.is-revealing .site-main {
@@ -380,6 +395,7 @@ html.is-revealing .site-main {
     --olive: #6E735F;
     --ink: #3E2C28;
     --brown: #3D1804;
+    --ash-blue:#07333f;
     --serif: "Cormorant Garamond", Georgia, serif;
     --caps: "Cinzel", "Times New Roman", serif;
     --script: "Great Vibes", cursive;
@@ -400,7 +416,8 @@ body {
 }
 
 #hero {
-    height: 120vh;
+    height: 100vh;
+    height: 100dvh;
     position: relative;
     isolation: isolate;
     /* background-image: url('media/porch2.jpeg') ; */
@@ -411,7 +428,7 @@ body {
     height: 120vh;
     width: 100%;
     position: absolute;
-    border: 2px solid #b12929;
+    /* border: 2px solid #b12929; */
     display: flex;
     top: 0;
     left: 0;
@@ -419,10 +436,10 @@ body {
 }
 
 .start-scene {
-    height: 100vh;
+    height: 50vh;
     width: 100%;
     position: relative;
-    /* border: 2px solid #b12929; */
+    /* border: 12px solid #b12929; */
     display: flex;
     /* overflow: hidden; */
 }
@@ -460,7 +477,7 @@ body {
     background-image: url('media/geometricPattern.png');
     /* background-size: cover; */
     background-repeat: repeat;
-    background-size: 50% 50%;
+    background-size: 80% 80%;
 }
 
 #geometricPatternImg {
@@ -721,12 +738,12 @@ html.is-revealing .edge-flower {
 
 .floor {
     position: absolute;
-    bottom: -20%;
-    left: 0;
+    inset: auto 0 0;
     width: 100%;
-    height: 60%;
-    z-index: -1;
-    background: linear-gradient(to top, #3d1804fe, transparent);
+    height: 42%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, #3d1804 0%, #3d1804 22%, transparent 100%);
 }
 
 .floralBorderImg1 {
@@ -911,14 +928,13 @@ html.is-revealing .edge-flower {
     }
 
     #hero {
-        overflow: hidden;
+        overflow-x: hidden;
         width: 100%;
-        height: calc(min(100vw, 640px) * 844 / 390);
-        min-height: 100vh;
-        min-height: 100dvh;
+        height: calc(min(90vw, 640px) * 844 / 390);
+        /* min-height: 100vh;
+        min-height: 100dvh; */
     }
 
-    .start-scene,
     .floral-border {
         width: min(100%, 640px);
         height: 100%;
@@ -926,6 +942,8 @@ html.is-revealing .edge-flower {
     
     .start-scene {
         margin-inline: auto;
+        width: min(100%, 640px);
+        height: 100%;
     }
 
     .floral-border {
@@ -1157,23 +1175,18 @@ html.is-revealing .edge-flower {
         transform: none;
     } */
     .floor {
-        position: absolute;
-        bottom: 0%;
-        left: 0;
-        width: 100%;
-        height: 50%;
-        z-index: -1;
-        background: linear-gradient(to top, #3d1804fe,#3d1804c0, transparent);
+        height: 48%;
+        background: linear-gradient(to top, #3d1804 0%, #3d1804 28%, transparent 100%);
     }
 
 
     .scroll-cue {
-        bottom: 0.8rem;
+        bottom: 5.8rem;
         letter-spacing: 0.22em;
     }
 
-    .scroll-cue i {
-        height: 32px;
+    .start-scene .scroll-cue__arrow {
+        width: 28px;
     }
 }
 
@@ -1187,7 +1200,7 @@ body {
 
 .scroll-cue {
     position: absolute;
-    z-index: 4;
+    z-index: 40;
     /* left: 6.5%; */
     bottom: 7%;
     display: flex;
@@ -1197,23 +1210,32 @@ body {
     color: var(--gold);
     text-decoration: none;
     font-family: var(--caps);
-    font-size: 0.58rem;
+    font-size: 0.6rem;
     letter-spacing: 0.34em;
     text-transform: uppercase;
+    pointer-events: auto;
+}
+#date-reveal-cue{
+        position: absolute;
+        bottom: 50px;
+        animation: pulsate 2s ease-in-out infinite;
+
 }
 
-.scroll-cue i {
+.start-scene .scroll-cue__arrow {
     display: block;
-    width: 1px;
-    /* left: 50%;
-    transform: translateX(-50%); */
-    height: 46px;
-    background: linear-gradient(var(--gold), transparent);
+    position: static;
+    width: 32px;
+    height: auto;
+    margin: 0;
+    object-fit: contain;
+    /* pointer-events: none; */
+    animation: pulsate 1.5s infinite;
 }
 
-.scroll-cue:hover {
+/* .scroll-cue:hover {
     color: var(--banner);
-}
+} */
 
 .scroll-cue:focus-visible {
     outline: 1px solid var(--gold);
@@ -1684,7 +1706,7 @@ body {
 .venue-address {
     margin: 0.25rem 0 0;
     font-size: 1rem;
-    color: var(--olive);
+    color: var(--ash-blue);
 }
 
 .text-link {
@@ -1775,11 +1797,11 @@ body {
 
 .event p {
     margin: 0.12rem 0;
-    font-family: var(--caps);
-    font-size: 0.64rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 1.14rem;
+    letter-spacing: 0.08em;
+    /* text-transform: uppercase; */
+    color: var(--ash-blue);
 }
 
 .venue {
@@ -1822,6 +1844,71 @@ body {
     font-size: 0.62rem;
     letter-spacing: 0.26em;
     text-transform: uppercase;
+    color: var(--burgundy);
+}
+
+.countdown {
+    max-width: 520px;
+    margin: 3.4rem auto 0;
+}
+
+.countdown__text {
+    margin: -0.35rem 0 1.35rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    position: relative;
+    top:30px;
+
+    color: var(--burgundy);
+}
+.countdown__arabic_text{
+    position: relative;
+    top:10px;
+    color: var(--burgundy) !important;
+}
+.countdown__board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.countdown__unit {
+    padding: 0.95rem 0.25rem 0.8rem;
+    border: 1px solid rgba(196, 161, 90, 0.55);
+    border-radius: 14px;
+    background: var(--paper);
+}
+
+.countdown__value {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.85rem, 4vw, 2.6rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--burgundy);
+}
+
+.countdown__label {
+    display: block;
+    margin-top: 0.45rem;
+    font-family: var(--caps);
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.countdown.is-complete .countdown__board {
+    display: none;
+}
+
+.countdown__done {
+    margin: 0.2rem 0 0;
+    font-family: var(--script);
+    font-size: clamp(2.4rem, 6vw, 3.2rem);
+    line-height: 1;
     color: var(--burgundy);
 }
 
@@ -2003,9 +2090,8 @@ body {
     text-align: center;
     scroll-margin-top: 1rem;
 }
-.ayat{
-    top:-1px;
-    background:#3d1804fe;
+.ayat {
+    background: #3d1804;
 }
 .close .motif-slot {
     position: absolute;
@@ -2164,12 +2250,12 @@ body {
     .scroll-cue {
         left: 50%;
         transform: translateX(-50%);
-        bottom: 1rem;
+        bottom: 5rem;
         letter-spacing: 0.2em;
     }
 
-    .scroll-cue i {
-        height: 32px;
+    .start-scene .scroll-cue__arrow {
+        width: 24px;
     }
 }
 

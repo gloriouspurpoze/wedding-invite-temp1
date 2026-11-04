@@ -286,6 +286,7 @@ if (reduceMotion) {
 
     envelope.addEventListener("click", () => {
         if (started) return;
+        playMusic();
         if (!armed) {
             queuedOpen = true;
             return;
@@ -329,6 +330,58 @@ if (replyForm && replyThanks) {
         replyThanks.hidden = false;
         replyThanks.focus();
     });
+}
+
+const countdown = document.querySelector("#countdown");
+
+if (countdown) {
+    const weddingAt = new Date(2026, 11, 19, 11, 0, 0);
+    const board = countdown.querySelector(".countdown__board");
+    const doneNote = countdown.querySelector(".countdown__done");
+    const values = {};
+    const labels = {};
+
+    countdown.querySelectorAll("[data-unit]").forEach((node) => {
+        values[node.dataset.unit] = node;
+    });
+
+    countdown.querySelectorAll("[data-label]").forEach((node) => {
+        labels[node.dataset.label] = node;
+    });
+
+    const pad = (number) => String(number).padStart(2, "0");
+    let countdownTimer = 0;
+
+    const renderCountdown = () => {
+        const remaining = weddingAt.getTime() - Date.now();
+
+        if (remaining <= 0) {
+            countdown.classList.add("is-complete");
+            if (board) board.hidden = true;
+            if (doneNote) doneNote.hidden = false;
+            countdown.setAttribute("aria-label", "The nikah is today, 19 December 2026");
+            window.clearInterval(countdownTimer);
+            return;
+        }
+
+        const totalSeconds = Math.floor(remaining / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        values.days.textContent = String(days);
+        values.hours.textContent = pad(hours);
+        values.minutes.textContent = pad(minutes);
+        values.seconds.textContent = pad(seconds);
+        labels.days.textContent = days === 1 ? "Day" : "Days";
+        labels.hours.textContent = hours === 1 ? "Hour" : "Hours";
+        labels.minutes.textContent = minutes === 1 ? "Minute" : "Minutes";
+        labels.seconds.textContent = seconds === 1 ? "Second" : "Seconds";
+    };
+
+    renderCountdown();
+    countdownTimer = window.setInterval(renderCountdown, 1000);
 }
 
 const timeline = document.querySelector(".celebrations .timeline");
@@ -493,19 +546,13 @@ if (bgMusic && musicToggle) {
         }
     });
 
-    const tryStartMusic = () => {
-        if (musicPrefersOn()) playMusic();
-    };
-
     if (reduceMotion) {
         /* No envelope gesture — start after the first tap, but let the toggle own its clicks. */
         const kickoff = (event) => {
             if (event.target.closest("#music-toggle")) return;
-            tryStartMusic();
+            if (musicPrefersOn()) playMusic();
             document.removeEventListener("pointerdown", kickoff, true);
         };
         document.addEventListener("pointerdown", kickoff, true);
-    } else if (envelope) {
-        envelope.addEventListener("click", tryStartMusic, { once: true });
     }
 }

@@ -34,9 +34,9 @@
         <button class="envelope" type="button" aria-label="Open invitation">
             <span class="envelope__back" aria-hidden="true"></span>
         </button>
-        <span class="opening__hint">Open</span>
     </div>
     <div class="envelope-face" id="envelopeFace" aria-hidden="true">
+        <span class="opening__hint">Open Invitation</span>
         <div class="envelope-face__pocket">
             <span class="envelope__pocket"></span>
         </div>
@@ -67,13 +67,13 @@
                 <img src="/media/bismillah1.png" alt="" id="bismillahImg">
             </div>
             <img src="/media/couple1Red.png" alt="" id="coupleRedImg">
-            <div class="floor"></div>
             <!-- <img src="/media/gajra2.png" alt="" id="gajraImg2"> -->
             <a class="scroll-cue" href="#ayat">
+                <img class="scroll-cue__arrow" src="/media/golden-arrow-d2.png" alt="" aria-hidden="true">
                 <span>Scroll to open</span>
-                <i></i>
             </a>
         </div>
+        <div class="floor" aria-hidden="true"></div>
         <div class="floral-border">
             <img src="/media/floral-border.png" alt="" class="floralBorderImg1 flower-left">
             <img src="/media/floral-border.png" alt="" class="floralBorderImg2 flower-left">
@@ -275,6 +275,30 @@
                     </svg>
                     <span class="venue-map__label">View on Google Maps</span>
                 </a>
+            </div>
+            <div class="countdown reveal" id="countdown">
+                <p class="eyebrow">Counting down</p>
+                <div class="countdown__board" role="timer" aria-live="off" aria-label="Time remaining until the nikah on 19 December 2026 at 11:00 AM">
+                    <div class="countdown__unit">
+                        <span class="countdown__value" data-unit="days">00</span>
+                        <span class="countdown__label" data-label="days">Days</span>
+                    </div>
+                    <div class="countdown__unit">
+                        <span class="countdown__value" data-unit="hours">00</span>
+                        <span class="countdown__label" data-label="hours">Hours</span>
+                    </div>
+                    <div class="countdown__unit">
+                        <span class="countdown__value" data-unit="minutes">00</span>
+                        <span class="countdown__label" data-label="minutes">Minutes</span>
+                    </div>
+                    <div class="countdown__unit">
+                        <span class="countdown__value" data-unit="seconds">00</span>
+                        <span class="countdown__label" data-label="seconds">Seconds</span>
+                    </div>
+                </div>
+                <p class="countdown__text">..until we begin our</p>
+                <p class="countdown__arabic_text dua reveal" lang="ar" dir="rtl">في الدنيا والآخرة</p>
+                <p class="countdown__done" hidden>The day is here</p>
             </div>
         </section>
 
