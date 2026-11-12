@@ -797,7 +797,14 @@ html.is-revealing .edge-flower {
     transform: rotate(-62deg) scaleX(-1);
     visibility: visible;
 }
-
+.floralBorderImg7, .floralBorderImg8, .floralBorderImg9, .floralBorderImg10, .floralBorderImg11, .floralBorderImg12  {
+        top: 40%;
+        right: -30%;
+        scale: 3 !important;
+        z-index: 1;
+        transform: rotate(35deg) ;
+        visibility: hidden;
+    }
 #circularFrameImg,
 #rrLogoImg {
     width: 12%;
@@ -1133,7 +1140,7 @@ html.is-revealing .edge-flower {
         visibility: visible;
     }
     .floralBorderImg13 {
-        top: -17.5%;
+        top: -15.5%;
         left: -30%;
         scale: 1 !important;
         z-index: 1;
@@ -1141,7 +1148,7 @@ html.is-revealing .edge-flower {
         visibility: visible;
     }
     .floralBorderImg14 {
-        top: -17.5%;
+        top: -15.5%;
         right: -30%;
         scale: 1 !important;
         z-index: 1;
@@ -2091,6 +2098,8 @@ body {
     scroll-margin-top: 1rem;
 }
 .ayat {
+    position: relative;
+    top: -2px;
     background: #3d1804;
 }
 .close .motif-slot {
