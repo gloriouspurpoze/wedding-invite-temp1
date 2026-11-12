@@ -87,7 +87,7 @@ html.is-revealing #hero {
     outline-offset: 8px;
 }
 
-.opening:has(.envelope:focus-visible) ~ .envelope-face .envelope-face__flap {
+.opening:has(.envelope:focus-visible)~.envelope-face .envelope-face__flap {
     outline: 1px solid var(--gold);
     outline-offset: 8px;
 }
@@ -130,17 +130,17 @@ html.is-revealing #hero {
 }
 
 /* Phase is-open — seal shrinks, flap swings open. Duration: --t-flap. */
-.opening.is-open ~ .envelope-face .envelope__flap {
+.opening.is-open~.envelope-face .envelope__flap {
     transform: rotateX(188deg);
 }
 
 /* Once the card starts to leave, the open flap tucks behind it: back < flap < arch < pocket. */
-.opening.is-emerging ~ .envelope-face .envelope-face__flap,
-.opening.is-settled ~ .envelope-face .envelope-face__flap,
-.opening.is-revealing ~ .envelope-face .envelope-face__flap,
-.opening.is-emerging ~ .envelope-face .envelope-face__seal,
-.opening.is-settled ~ .envelope-face .envelope-face__seal,
-.opening.is-revealing ~ .envelope-face .envelope-face__seal {
+.opening.is-emerging~.envelope-face .envelope-face__flap,
+.opening.is-settled~.envelope-face .envelope-face__flap,
+.opening.is-revealing~.envelope-face .envelope-face__flap,
+.opening.is-emerging~.envelope-face .envelope-face__seal,
+.opening.is-settled~.envelope-face .envelope-face__seal,
+.opening.is-revealing~.envelope-face .envelope-face__seal {
     z-index: 25;
 }
 
@@ -175,7 +175,7 @@ html.is-revealing #hero {
     object-fit: contain;
 }
 
-.opening.is-open ~ .envelope-face .envelope__seal {
+.opening.is-open~.envelope-face .envelope__seal {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.7);
 }
@@ -202,6 +202,7 @@ html.is-revealing #hero {
 }
 
 @keyframes pulsate {
+
     0%,
     100% {
         transform: translateX(-50%) scale(1);
@@ -210,15 +211,15 @@ html.is-revealing #hero {
     50% {
         transform: translateX(-50%) scale(1.1);
     }
-}   
+}
 
 /* Phase is-settled — envelope fades and drifts down while the arch grows. Duration: --t-env-fade. */
 .opening.is-settled .envelope,
-.opening.is-settled ~ .envelope-face .envelope-face__pocket,
-.opening.is-settled ~ .envelope-face .envelope-face__flap,
+.opening.is-settled~.envelope-face .envelope-face__pocket,
+.opening.is-settled~.envelope-face .envelope-face__flap,
 .opening.is-revealing .envelope,
-.opening.is-revealing ~ .envelope-face .envelope-face__pocket,
-.opening.is-revealing ~ .envelope-face .envelope-face__flap {
+.opening.is-revealing~.envelope-face .envelope-face__pocket,
+.opening.is-revealing~.envelope-face .envelope-face__flap {
     opacity: 0;
     translate: -50% calc(-50% + 18px);
     pointer-events: none;
@@ -227,15 +228,15 @@ html.is-revealing #hero {
         translate var(--t-env-fade) ease;
 }
 
-.opening.is-revealing ~ .envelope-face {
+.opening.is-revealing~.envelope-face {
     visibility: hidden;
 }
 
 /* will-change only while the sequence is running; removing .opening drops it. */
 .opening.is-open .envelope,
-.opening.is-open ~ .envelope-face .envelope-face__pocket,
-.opening.is-open ~ .envelope-face .envelope-face__flap,
-.opening.is-open ~ .hero .opening__arch {
+.opening.is-open~.envelope-face .envelope-face__pocket,
+.opening.is-open~.envelope-face .envelope-face__flap,
+.opening.is-open~.hero .opening__arch {
     will-change: translate, scale, opacity;
 }
 
@@ -269,7 +270,7 @@ html.is-sealed.is-armed .hero .opening__arch {
 }
 
 /* Phase is-emerging — slide up out of the pocket. Duration: --t-arch-out. Easing: ease-out. */
-html.is-sealed .opening.is-emerging ~ .hero .opening__arch {
+html.is-sealed .opening.is-emerging~.hero .opening__arch {
     translate: var(--arch-x-mid) var(--arch-y-mid);
     scale: var(--arch-s-mid);
     transition:
@@ -278,8 +279,8 @@ html.is-sealed .opening.is-emerging ~ .hero .opening__arch {
 }
 
 /* Phase is-settled — grow to the hero arch. End state is no offset, scale 1. Duration: --t-arch-grow. */
-html.is-sealed .opening.is-settled ~ .hero .opening__arch,
-html.is-revealing .opening.is-settled ~ .hero .opening__arch {
+html.is-sealed .opening.is-settled~.hero .opening__arch,
+html.is-revealing .opening.is-settled~.hero .opening__arch {
     translate: 0 0;
     scale: 1;
     transition:
@@ -329,7 +330,7 @@ html.is-revealing .site-main {
     transition-timing-function: ease;
 }
 
-html.is-revealing #hero > .floral-border {
+html.is-revealing #hero>.floral-border {
     transition-delay: 0ms;
     z-index: 32;
 }
@@ -395,7 +396,7 @@ html.is-revealing .site-main {
     --olive: #6E735F;
     --ink: #3E2C28;
     --brown: #3D1804;
-    --ash-blue:#07333f;
+    --ash-blue: #07333f;
     --serif: "Cormorant Garamond", Georgia, serif;
     --caps: "Cinzel", "Times New Roman", serif;
     --script: "Great Vibes", cursive;
@@ -420,23 +421,30 @@ body {
     height: 100dvh;
     position: relative;
     isolation: isolate;
+    z-index: 1;
     /* background-image: url('media/porch2.jpeg') ; */
     /* border: 2px solid #29b142; */
 }
 
-.hero-gallery {
+/* .hero-gallery {
     height: 120vh;
     width: 100%;
     position: absolute;
-    /* border: 2px solid #b12929; */
+    border: 2px solid #b12929;
     display: flex;
     top: 0;
     left: 0;
-    /* overflow: hidden; */
+    overflow: hidden;
+} */
+
+.scroll-cue {
+
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .start-scene {
-    height: 50vh;
+    height: 100vh;
     width: 100%;
     position: relative;
     /* border: 12px solid #b12929; */
@@ -457,27 +465,34 @@ body {
     top: 50%;
     transform: translate(-50%, -50%);
 }
+
 #arcImgBG {
     /* width: 25%; */
-    height: 90%;
+    height: 96%;
     position: absolute;
     left: 50%;
     /* transform: ; */
     top: 50%;
+    /* z-index: -1; */
+    opacity: 0.5;
     transform: translate(-50%, -50%);
 }
+
 .hero-bg {
     width: 90vw;
     height: 100vh;
     position: absolute;
     left: 50%;
-    /* top: 50%; */ 
+    /* top: 50%; */
     transform: translateX(-50%);
     /* border:#29b18d solid 2px; */
     background-image: url('media/geometricPattern.png');
-    /* background-size: cover; */
+    background-size: 30vw auto;
     background-repeat: repeat;
-    background-size: 80% 80%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-position: center top;
+    z-index: -1;
 }
 
 #geometricPatternImg {
@@ -516,6 +531,7 @@ body {
     right: 0;
     /* border: 2px solid #29b142; */
 }
+
 .bg-flowers {
     position: absolute;
     z-index: 1;
@@ -524,18 +540,22 @@ body {
 }
 
 /* Move this box to place the whole bunch. Flower top/right/width are percentages of this box. */
-.right-flr-bg-1, .left-flr-bg-1 {
+.right-flr-bg-1,
+.left-flr-bg-1 {
     position: absolute;
     /* top: 10rem; */
-    width: 8.75rem;
+    width: 16rem;
     height: 11.5rem;
     pointer-events: none;
     z-index: 1;
+    /* border: 1px solid #b1b129; */
 }
-.right-flr-bg-2, .left-flr-bg-2 {
+
+.right-flr-bg-2,
+.left-flr-bg-2 {
     position: absolute;
     /* top: 10rem; */
-    width: 8.75rem;
+    width: 12rem;
     /* rotate: 40deg; */
     /* right: -25%; */
     /* border: 1px solid #b1b129; */
@@ -545,41 +565,49 @@ body {
 }
 
 .right-flr-bg-1 {
-    right: 0;
+    right: -2%;
     top: 10rem;
     /* border: 1px solid #b1b129; */
 }
+
 .left-flr-bg-1 {
-    left: -10%;
-    top:20rem
-    /* border: 1px solid #b1b129; */
+    left: -2%;
+    top: 20rem
+        /* border: 1px solid #b1b129; */
 }
+
 .right-flr-bg-2 {
     right: 0;
     top: 22rem;
     /* border: 1px solid #b1b129; */
 }
+
 .left-flr-bg-2 {
-    left: -5%;
-    top:20rem
-    /* border: 1px solid #b1b129; */
+    left: -2%;
+    width: 16rem;
+    top: 60rem
+        /* border: 1px solid #b1b129; */
 }
+
 .right-flr-bg-2 .floral-border {
     width: 180%;
     height: auto;
     transform: rotate(10deg);
     /* border: 2px solid #29b142; */
 }
+
 .right-flr-bg-1 .bg-flowers {
     width: 62%;
     height: auto;
     /* border: 2px solid #29b142; */
 }
+
 .left-flr-bg-2 .bg-flowers {
     width: 50%;
     height: auto;
     /* border: 2px solid #29b142; */
 }
+
 .left-flr-bg-2 .red-lf-3 {
     /* width: 30%; */
     top: -10%;
@@ -588,6 +616,7 @@ body {
     transform: rotate(-150deg) scaleX(-1);
     /* border: 2px solid #29b142; */
 }
+
 .left-flr-bg-2 .white-rose {
     /* width: 30%; */
     top: 22%;
@@ -595,6 +624,7 @@ body {
     /* z-index: 0; */
     transform: rotate(-130deg);
 }
+
 .left-flr-bg-2 .red-lf {
     width: 31%;
     top: 42%;
@@ -602,6 +632,7 @@ body {
     z-index: 0;
     transform: rotate(180deg);
 }
+
 .right-flr-bg-1 .white-flr {
     top: 0;
     right: -4%;
@@ -636,13 +667,15 @@ body {
     z-index: 2;
     transform: rotate(-145deg);
 }
+
 .left-flr-bg-1 .red-lf {
     top: -10%;
     left: -10%;
     z-index: 1;
     scale: 0.6;
-    transform: rotate(70deg) ;
+    transform: rotate(70deg);
 }
+
 .left-flr-bg-1 .motif-1 {
     top: 40%;
     left: -5%;
@@ -669,7 +702,7 @@ body {
     translate: 1.35rem 0;
 }
 
-.js .ayat > .floral-border.edge-flower {
+.js .ayat>.floral-border.edge-flower {
     translate: 0 -1.15rem;
 }
 
@@ -683,7 +716,7 @@ html.is-revealing .edge-flower {
 .js .left-flr-bg-2.edge-flower.is-in,
 .js .right-flr-bg-1.edge-flower.is-in,
 .js .right-flr-bg-2.edge-flower.is-in,
-.js .ayat > .floral-border.edge-flower.is-in {
+.js .ayat>.floral-border.edge-flower.is-in {
     opacity: 1;
     translate: 0 0;
 }
@@ -700,27 +733,27 @@ html.is-revealing .edge-flower {
     translate: 0 0;
 }
 
-:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue) > .reveal:nth-child(2 of .reveal) {
+:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue)>.reveal:nth-child(2 of .reveal) {
     transition-delay: 75ms;
 }
 
-:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue) > .reveal:nth-child(3 of .reveal) {
+:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue)>.reveal:nth-child(3 of .reveal) {
     transition-delay: 150ms;
 }
 
-:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue) > .reveal:nth-child(4 of .reveal) {
+:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue)>.reveal:nth-child(4 of .reveal) {
     transition-delay: 225ms;
 }
 
-:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue) > .reveal:nth-child(5 of .reveal) {
+:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue)>.reveal:nth-child(5 of .reveal) {
     transition-delay: 300ms;
 }
 
-:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue) > .reveal:nth-child(6 of .reveal) {
+:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue)>.reveal:nth-child(6 of .reveal) {
     transition-delay: 375ms;
 }
 
-:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue) > .reveal:nth-child(7 of .reveal) {
+:is(.ayat, .invite, .close, .reply, .date-frame, .timeline__events, .reply-form, .venue)>.reveal:nth-child(7 of .reveal) {
     transition-delay: 450ms;
 }
 
@@ -797,14 +830,42 @@ html.is-revealing .edge-flower {
     transform: rotate(-62deg) scaleX(-1);
     visibility: visible;
 }
-.floralBorderImg7, .floralBorderImg8, .floralBorderImg9, .floralBorderImg10, .floralBorderImg11, .floralBorderImg12  {
-        top: 40%;
-        right: -30%;
+
+.floralBorderImg7,
+.floralBorderImg8,
+.floralBorderImg9,
+.floralBorderImg10,
+.floralBorderImg11,
+.floralBorderImg12 {
+    top: 40%;
+    right: -30%;
+    scale: 1 !important;
+    z-index: 1;
+    transform: rotate(35deg);
+    visibility: hidden;
+}
+
+.floralBorderImg13 {
+        top: 15.5%;
+        left: -10%;
         scale: 3 !important;
         z-index: 1;
-        transform: rotate(35deg) ;
-        visibility: hidden;
+        transform: rotate(40deg);
+        visibility: visible;
+        opacity: 0.2;
     }
+
+    .floralBorderImg14 {
+        top: 15.5%;
+        right: -10%;
+        scale: 3 !important;
+        z-index: 1;
+        transform: rotate(0deg) scaleX(-1);
+        opacity: 0.2;
+        visibility: visible;
+    }
+
+
 #circularFrameImg,
 #rrLogoImg {
     width: 12%;
@@ -899,35 +960,6 @@ html.is-revealing .edge-flower {
 }
 
 
-
-/* Stagger the images */
-#chaiImg {
-    transition-delay: 0s;
-    top: 35%;
-    left: 10%;
-}
-
-#haldiImg {
-    width: 30%;
-    top: 10%;
-    left: 10%;
-    transition-delay: 0.2s;
-}
-
-#mehndiConeImg {
-    width: 20%;
-
-    transition-delay: 0.4s;
-}
-
-#mehndiHandsImg {
-    transition-delay: 0.6s;
-}
-
-#chaipanImg {
-    transition-delay: 0.8s;
-}
-
 /* PHONE AND TABLET — one portrait composition, scaled from the screen width */
 @media (max-width: 1100px) {
     body {
@@ -946,7 +978,7 @@ html.is-revealing .edge-flower {
         width: min(100%, 640px);
         height: 100%;
     }
-    
+
     .start-scene {
         margin-inline: auto;
         width: min(100%, 640px);
@@ -982,6 +1014,7 @@ html.is-revealing .edge-flower {
         height: auto;
         top: 43%;
     }
+
     #arcImgBG {
         /* height: 60%;
         max-width: 100%; */
@@ -989,6 +1022,8 @@ html.is-revealing .edge-flower {
         height: auto;
         top: 43%;
         opacity: 0.3;
+
+        /* border-box:2px solid var(--ash-blue); */
     }
 
     #geometricPatternImg {
@@ -1073,8 +1108,8 @@ html.is-revealing .edge-flower {
         right: -35%;
         scale: 1 !important;
 
-        transform: rotate(48deg) ;
-        visibility:  visible;
+        transform: rotate(48deg);
+        visibility: visible;
     }
 
     .floralBorderImg6 {
@@ -1082,7 +1117,7 @@ html.is-revealing .edge-flower {
         right: -25%;
         scale: 1 !important;
 
-        transform: rotate(-148deg) ;
+        transform: rotate(-148deg);
         visibility: visible;
     }
 
@@ -1091,7 +1126,7 @@ html.is-revealing .edge-flower {
         right: -30%;
         scale: 1 !important;
         z-index: 1;
-        transform: rotate(35deg) ;
+        transform: rotate(35deg);
         visibility: visible;
     }
 
@@ -1100,7 +1135,7 @@ html.is-revealing .edge-flower {
         right: -30%;
         scale: 1 !important;
         z-index: 1;
-        transform: rotate(-135deg) ;
+        transform: rotate(-135deg);
         visibility: visible;
     }
 
@@ -1109,7 +1144,7 @@ html.is-revealing .edge-flower {
         left: -30%;
         scale: 1 !important;
         z-index: 1;
-        transform: rotate(-135deg) ;
+        transform: rotate(-135deg);
         visibility: visible;
     }
 
@@ -1118,7 +1153,7 @@ html.is-revealing .edge-flower {
         left: -30%;
         scale: 1 !important;
         z-index: 1;
-        transform: rotate(35deg) ;
+        transform: rotate(35deg);
         visibility: visible;
     }
 
@@ -1127,7 +1162,7 @@ html.is-revealing .edge-flower {
         left: -30%;
         scale: 1 !important;
         z-index: 1;
-        transform: rotate(0deg) ;
+        transform: rotate(0deg);
         visibility: visible;
     }
 
@@ -1136,25 +1171,32 @@ html.is-revealing .edge-flower {
         right: -30%;
         scale: 1 !important;
         z-index: 1;
-        transform: rotate(0deg) scaleX(-1); ;
+        transform: rotate(0deg) scaleX(-1);
+        ;
         visibility: visible;
     }
+
     .floralBorderImg13 {
         top: -15.5%;
         left: -30%;
         scale: 1 !important;
         z-index: 1;
-        transform: rotate(0deg) ;
+        transform: rotate(0deg);
         visibility: visible;
+        opacity: 1;
     }
+
     .floralBorderImg14 {
         top: -15.5%;
         right: -30%;
         scale: 1 !important;
         z-index: 1;
-        transform: rotate(0deg) scaleX(-1); ;
+        transform: rotate(0deg) scaleX(-1);
+        ;
         visibility: visible;
+        opacity: 1;
     }
+
     .invite .bg-flowers {
         position: absolute;
     }
@@ -1195,6 +1237,74 @@ html.is-revealing .edge-flower {
     .start-scene .scroll-cue__arrow {
         width: 28px;
     }
+
+    .right-flr-bg-1,
+    .left-flr-bg-1 {
+        position: absolute;
+        /* top: 10rem; */
+        width: 11.75rem;
+        height: 11.5rem;
+        pointer-events: none;
+        z-index: 1;
+        /* border: 1px solid #b1b129; */
+    }
+
+    .right-flr-bg-2,
+    .left-flr-bg-2 {
+        position: absolute;
+        /* top: 10rem; */
+        width: 12.75rem;
+        /* rotate: 40deg; */
+        /* right: -25%; */
+        /* border: 1px solid #b1b129; */
+        height: 11.5rem;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .right-flr-bg-1 {
+        right: 0;
+        top: 10rem;
+        /* border: 1px solid #b1b129; */
+    }
+
+    .left-flr-bg-1 {
+        left: -2%;
+        top: 20rem
+            /* border: 1px solid #b1b129; */
+    }
+
+    .right-flr-bg-2 {
+        right: 5%;
+        top: 32rem;
+        /* border: 1px solid #b1b129; */
+    }
+
+    .left-flr-bg-2 {
+        left: -2%;
+        top: 20rem
+            /* border: 1px solid #b1b129; */
+    }
+
+    .right-flr-bg-2 .floral-border {
+        width: 180%;
+        height: auto;
+        transform: rotate(10deg);
+        /* border: 2px solid #29b142; */
+    }
+
+    .right-flr-bg-1 .bg-flowers {
+        width: 62%;
+        height: auto;
+        /* border: 2px solid #29b142; */
+    }
+
+    .left-flr-bg-2 .bg-flowers {
+        width: 50%;
+        height: auto;
+        /* border: 2px solid #29b142; */
+    }
+
 }
 
 html {
@@ -1222,10 +1332,11 @@ body {
     text-transform: uppercase;
     pointer-events: auto;
 }
-#date-reveal-cue{
-        position: absolute;
-        bottom: 50px;
-        animation: pulsate 2s ease-in-out infinite;
+
+#date-reveal-cue {
+    position: absolute;
+    bottom: 50px;
+    animation: pulsate 2s ease-in-out infinite;
 
 }
 
@@ -1377,7 +1488,7 @@ body {
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--ink);
-        background: radial-gradient(circle, var(--ivory) 0%, transparent 100%);
+    background: radial-gradient(circle, var(--ivory) 0%, transparent 100%);
 
 }
 
@@ -1422,10 +1533,11 @@ body {
 .day .eyebrow {
     margin-bottom: 1.15rem;
 }
-.date-frame-golden{
-    position:absolute;
-    left:50%;
-    top:50%;
+
+.date-frame-golden {
+    position: absolute;
+    left: 50%;
+    top: 50%;
     transform: translate(-50%, -50%) scale(2);
     background: radial-gradient(circle, var(--paper) 0%, transparent 100%);
     /* transform: rotate(90deg); */
@@ -1435,6 +1547,7 @@ body {
     /* border: 1px solid var(--gold); */
     z-index: -1;
 }
+
 .date-wreath-slot {
     container-type: inline-size;
     position: relative;
@@ -1865,15 +1978,17 @@ body {
     font-style: italic;
     font-size: 1.35rem;
     position: relative;
-    top:30px;
+    top: 30px;
 
     color: var(--burgundy);
 }
-.countdown__arabic_text{
+
+.countdown__arabic_text {
     position: relative;
-    top:10px;
+    top: 10px;
     color: var(--burgundy) !important;
 }
+
 .countdown__board {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2088,7 +2203,8 @@ body {
     outline: none;
 }
 
-.close, .ayat{
+.close,
+.ayat {
     position: relative;
     overflow: hidden;
     padding: 7.5rem 1.5rem 5.5rem;
@@ -2097,11 +2213,13 @@ body {
     text-align: center;
     scroll-margin-top: 1rem;
 }
+
 .ayat {
     position: relative;
     top: -2px;
     background: #3d1804;
 }
+
 .close .motif-slot {
     position: absolute;
     width: 150px;
@@ -2257,8 +2375,6 @@ body {
     }
 
     .scroll-cue {
-        left: 50%;
-        transform: translateX(-50%);
         bottom: 5rem;
         letter-spacing: 0.2em;
     }
@@ -2266,6 +2382,74 @@ body {
     .start-scene .scroll-cue__arrow {
         width: 24px;
     }
+
+    .right-flr-bg-1,
+    .left-flr-bg-1 {
+        position: absolute;
+        /* top: 10rem; */
+        width: 8.75rem;
+        height: 11.5rem;
+        pointer-events: none;
+        z-index: 1;
+        /* border: 1px solid #b1b129; */
+    }
+
+    .right-flr-bg-2,
+    .left-flr-bg-2 {
+        position: absolute;
+        /* top: 10rem; */
+        width: 8.75rem;
+        /* rotate: 40deg; */
+        /* right: -25%; */
+        /* border: 1px solid #b1b129; */
+        height: 11.5rem;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .right-flr-bg-1 {
+        right: 0;
+        top: 10rem;
+        /* border: 1px solid #b1b129; */
+    }
+
+    .left-flr-bg-1 {
+        left: -10%;
+        top: 20rem
+            /* border: 1px solid #b1b129; */
+    }
+
+    .right-flr-bg-2 {
+        right: 0;
+        top: 22rem;
+        /* border: 1px solid #b1b129; */
+    }
+
+    .left-flr-bg-2 {
+        left: -5%;
+        top: 20rem
+            /* border: 1px solid #b1b129; */
+    }
+
+    .right-flr-bg-2 .floral-border {
+        width: 180%;
+        height: auto;
+        transform: rotate(10deg);
+        /* border: 2px solid #29b142; */
+    }
+
+    .right-flr-bg-1 .bg-flowers {
+        width: 62%;
+        height: auto;
+        /* border: 2px solid #29b142; */
+    }
+
+    .left-flr-bg-2 .bg-flowers {
+        width: 50%;
+        height: auto;
+        /* border: 2px solid #29b142; */
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2349,16 +2533,14 @@ body {
     pointer-events: none;
     background-image:
         linear-gradient(180deg, rgba(61, 24, 4, 1), rgba(61, 24, 4, 0.04)),
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             #3d1804 0%,
             /* color-mix(in srgb, #3d1804 70%, var(--gold)) 16%, */
             /* color-mix(in srgb, var(--gold) 58%, var(--brown)) 34%, */
             color-mix(in srgb, #3d1804 64%, var(--gold)) 50%,
             color-mix(in srgb, var(--brown) 62%, var(--gold-bright)) 66%,
             color-mix(in srgb, #3d1804 82%, var(--gold-bright)) 82%,
-            #3d1804 100%
-        );
+            #3d1804 100%);
     background-size: 100% 100%, 120% 120%;
     background-repeat: no-repeat;
     /* animation: ayat-diagonal-wash 12s ease-in-out infinite alternate; */
