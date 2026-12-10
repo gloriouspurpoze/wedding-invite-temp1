@@ -51,7 +51,7 @@ const introTimeline = {
     bgFade: 840,        /* --t-bg-fade */
     contentFade: 960,   /* --t-content-fade */
     contentStagger: 70, /* --t-content-stagger */
-    contentSteps: 6     /* last step is .site-main in CSS: calc(var(--t-content-stagger) * 6) */
+    contentSteps: 4     /* last step is .site-main in CSS: calc(var(--t-content-stagger) * 4) */
 };
 
 const opening = document.querySelector("#opening");
